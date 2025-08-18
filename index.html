@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Timestamp Player</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="title-section">
+                    <h1>🎬 YouTube Timestamp Player</h1>
+                    <p>Paste a YouTube URL to extract timestamps and navigate through the video</p>
+                </div>
+                <button id="theme-toggle" class="theme-toggle" title="Toggle Dark Mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </header>
+
+        <div class="input-section">
+            <input type="text" id="youtube-url" placeholder="Paste YouTube URL here..." />
+            <input type="text" id="api-key" placeholder="YouTube API Key (optional for better results)" />
+            <button id="load-video">Load Video</button>
+        </div>
+
+        <div class="bookmark-section">
+            <h3>📚 My Bookmarks</h3>
+            <div class="bookmark-controls">
+                <button id="save-bookmarks" class="bookmark-btn" title="Save Current Timestamps">
+                    💾 Save
+                </button>
+                <button id="share-bookmarks" class="bookmark-btn" title="Share Current Timestamps">
+                    📤 Share
+                </button>
+                <button id="view-saved" class="bookmark-btn" title="View Saved Bookmarks">
+                    📚 View All
+                </button>
+                <button id="create-collection-btn" class="bookmark-btn" title="Create New Collection">
+                    📁 New Collection
+                </button>
+            </div>
+        </div>
+
+        <div class="main-content" id="main-content" style="display: none;">
+            <div class="video-container" id="video-container">
+                <div id="player"></div>
+                <div class="video-controls" id="video-controls" style="display: none;">
+                    <button id="play-pause-btn" class="control-btn">
+                        <span class="play-icon">▶️</span>
+                    </button>
+                    <div class="video-info">
+                        <span id="current-time">0:00</span>
+                        <span class="separator">/</span>
+                        <span id="total-time">0:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timestamps-section" id="timestamps-section">
+                <h3>📍 Video Timestamps</h3>
+                <div id="loading-message" class="loading" style="display: none;">
+                    🔍 Extracting timestamps from video description...
+                </div>
+                <div id="timestamps-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bookmark Modal -->
+    <div id="bookmark-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">📚 Saved Bookmarks</h3>
+                <button id="close-modal" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="saved-bookmarks-list"></div>
+                
+                <!-- Save to Collection Interface -->
+                <div id="save-to-collection" class="bookmark-actions" style="display: none;">
+                    <h4>💾 Save to Collection</h4>
+                    <div id="bookmark-preview" class="bookmark-preview" style="display: none;"></div>
+                    <div class="collection-options">
+                        <div class="collection-choice">
+                            <input type="radio" id="new-collection" name="collection-choice" value="new" checked>
+                            <label for="new-collection">Create New Collection</label>
+                        </div>
+                        <div class="collection-choice">
+                            <input type="radio" id="existing-collection" name="collection-choice" value="existing">
+                            <label for="existing-collection">Add to Existing Collection</label>
+                        </div>
+                    </div>
+                    
+                    <div id="new-collection-input" class="collection-input">
+                        <input type="text" id="new-collection-name" placeholder="Enter new collection name..." />
+                    </div>
+                    
+                    <div id="existing-collection-select" class="collection-input" style="display: none;">
+                        <select id="collection-dropdown">
+                            <option value="">Select a collection...</option>
+                        </select>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button id="save-to-selected-collection" class="action-btn save-btn">
+                            💾 Save to Collection
+                        </button>
+                        <button id="cancel-save" class="action-btn cancel-btn">
+                            ❌ Cancel
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Create Collection Interface -->
+                <div id="create-collection" class="bookmark-actions" style="display: none;">
+                    <h4>📁 Create New Collection</h4>
+                    <input type="text" id="create-collection-name" placeholder="Enter collection name..." />
+                    <textarea id="create-collection-description" placeholder="Collection description (optional)" rows="3"></textarea>
+                    <div class="action-buttons">
+                        <button id="create-new-collection" class="action-btn save-btn">
+                            ✨ Create Collection
+                        </button>
+                        <button id="cancel-create" class="action-btn cancel-btn">
+                            ❌ Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
